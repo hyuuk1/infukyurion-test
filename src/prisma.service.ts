@@ -8,7 +8,13 @@ import 'dotenv/config';
 export class PrismaService extends PrismaClient implements OnModuleInit {
   constructor() {
     const connectionString = process.env.DATABASE_URL!;
-    const pool = new Pool({ connectionString });
+    const pool = new Pool({
+      connectionString,
+      // RenderのDBに接続するためにSSLを有効化
+      ssl: {
+        rejectUnauthorized: false, // 自己署名証明書を許容（Renderの構成では一般的）
+      },
+    });
     //型チェックでtsが怒るので無理やり渡す
     const adapter = new PrismaPg(pool as any);
 
